@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обучение Арабскому языку и Таджвиду в Актау</title>
+    <!-- Подключаем Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Иконки для красивого оформления блоков -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Добавляем стили для бесконечной плавной прокрутки -->
+    <style>
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 35s linear infinite;
+        }
+        /* Остановка анимации при наведении мыши */
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased m-0 p-0">
+
+    <!-- ========================================== -->
+    <!-- 1. ГЛАВНЫЙ ЭКРАН (HERO SECTION) -->
+    <!-- ========================================== -->
+    <section class="min-h-screen flex flex-col justify-between bg-[#0b3d2e] text-[#f4efe6] relative overflow-hidden">
+        
+        <!-- НАВИГАЦИЯ (ШАПКА) -->
+        <header class="w-full max-w-7xl mx-auto px-6 py-6 flex justify-between items-center z-20 relative">
+            <div class="text-xl md:text-2xl font-bold tracking-wide text-[#e5c583] hover:opacity-90 transition cursor-pointer">
+                Tajweed & Arabic
+            </div>
+            
+            <!-- Обычное меню для компьютеров -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wide text-[#f4efe6]/90">
+                <a href="#about" class="hover:text-[#e5c583] transition-colors duration-200">О преподавателе</a>
+                <a href="#programs" class="hover:text-[#e5c583] transition-colors duration-200">Программы</a>
+                <a href="#reviews" class="hover:text-[#e5c583] transition-colors duration-200">Отзывы</a>
+                <a href="#contacts" class="hover:text-[#e5c583] transition-colors duration-200">Контакты</a>
+                <a href="https://wa.me/87477655929" target="_blank" 
+                   class="bg-[#e5c583] hover:bg-[#d8b36e] text-[#0b3d2e] font-semibold px-5 py-2 rounded-lg transition-colors duration-200">
+                    Начать обучение
+                </a>
+            </nav>
+            
+            <!-- Мобильная кнопка-бургер -->
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-[#e5c583] focus:outline-none p-2 relative z-30">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- ЗАДНИЙ ФОН (ПОТЕМНЕНИЕ) -->
+            <div id="menu-backdrop" class="opacity-0 pointer-events-none fixed inset-0 bg-black/60 z-30 transition-opacity duration-300"></div>
+
+            <!-- ВЫЕЗЖАЮЩАЯ ШТОРКА (НА ПОЛОВИНУ ЭКРАНА СЛЕГКА ШИРЕ ДЛЯ УДОБСТВА) -->
+            <div id="mobile-menu" class="translate-x-full fixed top-0 right-0 bottom-0 w-[70%] max-w-[320px] bg-[#0b3d2e] z-40 shadow-2xl transition-transform duration-300 flex flex-col justify-start px-6 pt-6 border-l border-[#e5c583]/10">
+                
+                <!-- ВЕРХНЯЯ ЧАСТЬ ШТОРКИ: ЛОГО И КРЕСТИК -->
+                <div class="flex justify-between items-center mb-12 pb-4 border-b border-[#f4efe6]/10">
+                    <span class="text-base font-bold tracking-wide text-[#e5c583]">
+                        Menu
+                    </span>
+                    <!-- Кнопка закрытия -->
+                    <button id="close-btn" class="text-[#e5c583] focus:outline-none p-1">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- СПИСОК КНОПОК (Выровнены по левому краю с красивыми отступами) -->
+                <div class="flex flex-col space-y-6 text-left">
+                    <a href="#about" class="mobile-link text-base font-medium tracking-wide text-[#f4efe6]/90 hover:text-[#e5c583] transition-colors">О преподавателе</a>
+                    <a href="#programs" class="mobile-link text-base font-medium tracking-wide text-[#f4efe6]/90 hover:text-[#e5c583] transition-colors">Программы</a>
+                    <a href="#reviews" class="mobile-link text-base font-medium tracking-wide text-[#f4efe6]/90 hover:text-[#e5c583] transition-colors">Отзывы</a>
+                    <a href="#contacts" class="mobile-link text-base font-medium tracking-wide text-[#f4efe6]/90 hover:text-[#e5c583] transition-colors">Контакты</a>
+                    
+                    <div class="pt-4">
+                        <a href="https://wa.me/87477655929" target="_blank" 
+                           class="mobile-link block w-full text-center bg-[#e5c583] text-[#0b3d2e] text-sm font-bold py-3 rounded-xl shadow-md transition active:scale-[0.98]">
+                            Начать обучение
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- КОНТЕНТ (ДВЕ КОЛОНКИ) -->
+        <div class="max-w-7xl w-full mx-auto px-6 py-8 md:py-16 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center my-auto z-10">
+            
+            <!-- ЛЕВАЯ СТОРОНА: ТЕКСТ -->
+            <div class="flex flex-col items-start space-y-6 text-left max-w-xl">
+                <span class="bg-[#124e3c] text-[#e5c583] text-xs md:text-sm font-semibold px-4 py-1.5 rounded-full uppercase tracking-wider">
+                    Офлайн-обучение в Актау
+                </span>
+
+                <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold leading-tight">
+                    Открой красоту <br class="hidden sm:inline">
+                    <span class="text-[#e5c583]">Арабского языка</span> <br>
+                    и <span class="text-[#e5c583]">Таджвида</span> вживую
+                </h1>
+
+                <p class="text-base md:text-lg text-[#f4efe6]/90 leading-relaxed">
+                    Индивидуальные уроки чтения Священного Корана с правильным произношением и изучение арабского языка с нуля. Простые и понятные методики, адаптированные для каждого ученика в Актау.
+                </p>
+
+                <div class="pt-4 w-full sm:w-auto">
+                    <a href="https://wa.me/87477655929" target="_blank" 
+                       class="inline-block w-full sm:w-auto text-center bg-[#e5c583] hover:bg-[#d8b36e] text-[#0b3d2e] font-bold px-8 py-4 rounded-xl text-lg shadow-lg transition-all duration-200 transform hover:-translate-y-0.5">
+                        Записаться на пробный урок
+                    </a>
+                </div>
+            </div>
+
+            <!-- ПРАВАЯ СТОРОНА: ФОТО КНИГИ (Показывается только на ПК через lg:block, на телефонах скрыто) -->
+            <div class="hidden lg:block relative w-full h-[450px] rounded-2xl overflow-hidden shadow-2xl border border-[#e5c583]/20">
+                <img src="Tajweed_image.png" 
+                     alt="Изучение Корана и Таджвида" 
+                     class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0b3d2e]/50 to-transparent"></div>
+            </div>
+
+        </div>
+
+        <footer class="text-center pb-6 text-[#e5c583]/70 text-xs md:text-sm animate-bounce z-10">
+            Узнать больше о преподавателе и обучении ↓
+        </footer>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 2. БЛОК: О НАШЕМ ПОДХОДЕ (Заменили личные данные на концепт муаллимы) -->
+    <!-- ========================================== -->
+    <section id="about" class="py-36 md:py-48 bg-stone-100 text-stone-800">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Левая колонка: Атмосферное фото вместо личного портрета -->
+            <div class="lg:col-span-5 relative">
+                <div class="absolute -inset-4 bg-[#e5c583]/20 rounded-3xl transform -rotate-2"></div>
+                <div class="relative w-full h-[400px] md:h-[500px] rounded-2xl overflow-hidden shadow-xl border border-stone-200">
+                    <!-- Красивый натюрморт с Кораном и четками в теплых тонах -->
+                    <img src="tajweed_book.png" 
+                         alt="Обучение чтению Корана" 
+                         class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <!-- Правая колонка: Описание ценностей и формата обучения -->
+            <div class="lg:col-span-7 flex flex-col space-y-6">
+                <span class="text-[#0b3d2e] font-semibold text-sm uppercase tracking-wider">Обучение с заботой</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-[#0b3d2e] leading-tight">
+                    Бережный подход к каждой ученице
+                </h2>
+                <p class="text-lg text-stone-600 leading-relaxed">
+                    Главная цель наших занятий — создать теплую, поддерживающую атмосферу, где обучение чтению Священного Корана и правилам Таджвида проходит без стресса и спешки. Уроки ведет опытная муаллима, которая подбирает индивидуальный темп для каждой сестры и ребенка.
+                </p>
+
+                <!-- Сетка фактов (все личные имена полностью стерты) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                    <div class="p-5 bg-white rounded-xl shadow-sm border border-stone-200/60">
+                        <div class="text-[#0b3d2e] font-bold text-lg mb-1">
+                            <i class="fa-solid fa-graduation-cap mr-2 text-[#e5c583]"></i>Опыт муаллимы
+                        </div>
+                        <p class="text-stone-500 text-sm">Около 4 лет успешного преподавания. Десятки сестер уже делают первые самостоятельные шаги в чтении.</p>
+                    </div>
+
+                    <div class="p-5 bg-white rounded-xl shadow-sm border border-stone-200/60">
+                        <div class="text-[#0b3d2e] font-bold text-lg mb-1">
+                            <i class="fa-solid fa-location-dot mr-2 text-[#e5c583]"></i>Живые уроки в Актау
+                        </div>
+                        <p class="text-stone-500 text-sm">Уютный офлайн-формат. Личный разбор сложных звуков и мягкая постановка правильного произношения.</p>
+                    </div>
+
+                    <div class="p-5 bg-white rounded-xl shadow-sm border border-stone-200/60">
+                        <div class="text-[#0b3d2e] font-bold text-lg mb-1">
+                            <i class="fa-solid fa-lock mr-2 text-[#e5c583]"></i>Строгая приватность
+                        </div>
+                        <p class="text-stone-500 text-sm">Обучение проводится исключительно для женщин, а также для мальчиков и девочек младшего возраста.</p>
+                    </div>
+
+                    <div class="p-5 bg-white rounded-xl shadow-sm border border-stone-200/60">
+                        <div class="text-[#0b3d2e] font-bold text-lg mb-1">
+                            <i class="fa-solid fa-heart mr-2 text-[#e5c583]"></i>Любовь к знаниям
+                        </div>
+                        <p class="text-stone-500 text-sm">Мы не заставляем зазубривать сухие правила, а помогаем полюбить звучание и смысл Книги Аллаха.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. БЛОК: ПРОГРАММЫ И ЦЕНЫ (Увеличили отступы до py-36 md:py-48) -->
+    <!-- ========================================== -->
+    <section id="programs" class="py-36 md:py-48 bg-white text-stone-800">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <span class="text-[#0b3d2e] font-semibold text-sm uppercase tracking-wider">С чего начать?</span>
+            <!-- Сделали отступ mb-20 для заголовка, чтобы карты не прилипали -->
+            <h2 class="text-3xl md:text-4xl font-extrabold text-[#0b3d2e] mt-2 mb-20">Программы обучения</h2>
+
+            <!-- 3 Карточки программ -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                
+                <!-- Программа 1 -->
+                <div class="bg-stone-50 rounded-2xl p-8 border border-stone-200/80 shadow-sm flex flex-col justify-between hover:border-[#e5c583] transition duration-300">
+                    <div>
+                        <div class="bg-[#0b3d2e]/10 text-[#0b3d2e] w-12 h-12 rounded-xl flex items-center justify-center mx-auto text-xl font-bold mb-6">1</div>
+                        <h3 class="text-xl font-bold text-[#0b3d2e] mb-3">Арабский алфавит с нуля</h3>
+                        <p class="text-stone-500 text-sm leading-relaxed mb-6">
+                            Для тех, кто никогда не изучал язык. Учим буквы, ставим правильное произношение и начинаем читать первые слова.
+                        </p>
+                    </div>
+                    <div class="border-t border-stone-200 pt-6">
+                        <span class="text-xs text-stone-400 block uppercase font-semibold">Формат</span>
+                        <span class="text-lg font-bold text-[#0b3d2e]">Офлайн в Актау</span>
+                    </div>
+                </div>
+
+                <!-- Программа 2 -->
+                <div class="bg-stone-50 rounded-2xl p-8 border border-[#e5c583] shadow-md flex flex-col justify-between relative transform md:-translate-y-2 hover:shadow-lg transition duration-300">
+                    <span class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-[#e5c583] text-[#0b3d2e] text-xs font-bold px-4 py-1 rounded-full uppercase">Популярно</span>
+                    <div>
+                        <div class="bg-[#0b3d2e]/10 text-[#0b3d2e] w-12 h-12 rounded-xl flex items-center justify-center mx-auto text-xl font-bold mb-6">2</div>
+                        <h3 class="text-xl font-bold text-[#0b3d2e] mb-3">Правила Таджвида</h3>
+                        <p class="text-stone-500 text-sm leading-relaxed mb-6">
+                            Для тех, кто уже знает алфавит, но хочет читать Коран без ошибок, соблюдая все правила произношения, распева и пауз.
+                        </p>
+                    </div>
+                    <div class="border-t border-stone-200 pt-6">
+                        <span class="text-xs text-stone-400 block uppercase font-semibold">Формат</span>
+                        <span class="text-lg font-bold text-[#0b3d2e]">Офлайн в Актау</span>
+                    </div>
+                </div>
+
+                <!-- Программа 3 -->
+                <div class="bg-stone-50 rounded-2xl p-8 border border-stone-200/80 shadow-sm flex flex-col justify-between hover:border-[#e5c583] transition duration-300">
+                    <div>
+                        <div class="bg-[#e5c583]/20 text-[#0b3d2e] w-12 h-12 rounded-xl flex items-center justify-center mx-auto text-xl font-bold mb-6">⭐</div>
+                        <h3 class="text-xl font-bold text-[#0b3d2e] mb-3">Индивидуальный Онлайн</h3>
+                        <p class="text-stone-500 text-sm leading-relaxed mb-6">
+                            Эксклюзивные индивидуальные уроки по видеосвязи. Разбор ошибок, личное кураторство мамы и гибкий график обучения.
+                        </p>
+                    </div>
+                    <div class="border-t border-stone-200 pt-6">
+                        <span class="text-xs text-stone-400 block uppercase font-semibold">Стоимость</span>
+                        <span class="text-2xl font-extrabold text-[#0b3d2e]">70 000 ₸</span> <span class="text-stone-500 text-sm">/ мес</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. БЛОК: ОТЗЫВЫ (Увеличили отступы до py-36 md:py-48) -->
+    <!-- ========================================== -->
+    <section id="reviews" class="py-36 md:py-48 bg-stone-100 text-stone-800 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 text-center mb-20">
+            <span class="text-[#0b3d2e] font-semibold text-sm uppercase tracking-wider">Результаты</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-[#0b3d2e] mt-2">Что говорят ученицы</h2>
+            <p class="text-stone-500 text-xs mt-2">(Наведите курсор, чтобы остановить чтение)</p>
+        </div>
+
+        <!-- Контейнер для бегущей строки с маской угасания по бокам -->
+        <div class="relative w-full flex items-center overflow-hidden py-4 before:absolute before:left-0 before:top-0 before:z-10 before:h-full before:w-20 before:bg-gradient-to-r before:from-stone-100 before:to-transparent after:absolute after:right-0 after:top-0 after:z-10 after:h-full after:w-20 after:bg-gradient-to-l after:from-stone-100 after:to-transparent">
+            
+            <!-- Сама бегущая лента -->
+            <div class="animate-marquee space-x-8 flex">
+                
+                <!-- === ОРИГИНАЛЬНЫЙ НАБОР ОТЗЫВОВ (5 штук) === -->
+                <!-- Отзыв 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/60 text-left flex flex-col justify-between w-[300px] md:w-[380px] shrink-0">
+                    <div>
+                        <div class="flex text-amber-400 space-x-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6 italic">
+                            «Очень боялась, что у меня не получится правильно произносить гортанные звуки. Марьям объясняет настолько понятно и терпеливо, что прогресс пошел уже со второго занятия!»
+                        </p>
+                    </div>
+                    <div>
+                        <div class="font-bold text-[#0b3d2e] text-sm">Айгуль</div>
+                        <div class="text-stone-400 text-xs">Ученица курса «Таджвид»</div>
+                    </div>
+                </div>
+
+                <!-- Отзыв 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/60 text-left flex flex-col justify-between w-[300px] md:w-[380px] shrink-0">
+                    <div>
+                        <div class="flex text-amber-400 space-x-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6 italic">
+                            «Отдала дочку на обучение чтению. Дочка с таким нетерпением ждет каждого занятия! Марьям умеет найти подход к детям, занятия проходят очень тепло и без какого-либо давления.»
+                        </p>
+                    </div>
+                    <div>
+                        <div class="font-bold text-[#0b3d2e] text-sm">Мадина</div>
+                        <div class="text-stone-400 text-xs">Мама 8-летней Амины</div>
+                    </div>
+                </div>
+
+                <!-- Отзыв 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/60 text-left flex flex-col justify-between w-[300px] md:w-[380px] shrink-0">
+                    <div>
+                        <div class="flex text-amber-400 space-x-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6 italic">
+                            «Прохожу обучение онлайн, так как живу в другом городе. Сначала сомневалась из-за цены, но индивидуальная обратная связь преподавателя стоит каждого тенге. Спасибо за её труд!»
+                        </p>
+                    </div>
+                    <div>
+                        <div class="font-bold text-[#0b3d2e] text-sm">Динара</div>
+                        <div class="text-stone-400 text-xs">Ученица Онлайн-курса</div>
+                    </div>
+                </div>
+
+                <!-- Отзыв 4 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/60 text-left flex flex-col justify-between w-[300px] md:w-[380px] shrink-0">
+                    <div>
+                        <div class="flex text-amber-400 space-x-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6 italic">
+                            «Сын (9 лет) раньше не хотел учить буквы, быстро уставал. На уроках у Марьям Салаваткызы ему действительно интересно. За месяц научился складывать слоги!»
+                        </p>
+                    </div>
+                    <div>
+                        <div class="font-bold text-[#0b3d2e] text-sm">Жанар</div>
+                        <div class="text-stone-400 text-xs">Мама Алихана</div>
+                    </div>
+                </div>
+
+                <!-- Отзыв 5 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/60 text-left flex flex-col justify-between w-[300px] md:w-[380px] shrink-0">
+                    <div>
+                        <div class="flex text-amber-400 space-x-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6 italic">
+                            «Прекрасный преподаватель. Каждое правило объясняется простым языком, без заучивания сложных терминов. Для тех, кто хочет научиться читать Коран осознанно — идеальный выбор.»
+                        </p>
+                    </div>
+                    <div>
+                        <div class="font-bold text-[#0b3d2e] text-sm">Алия</div>
+                        <div class="text-stone-400 text-xs">Ученица курса «Арабский с нуля»</div>
+                    </div>
+                </div>
+
+
+                <!-- === ДУБЛИРУЮЩИЙ НАБОР (НУЖЕН ДЛЯ БЕСШОВНОГО ЭФФЕКТА) === -->
+                <!-- Отзыв 1 (дубль) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/60 text-left flex flex-col justify-between w-[300px] md:w-[380px] shrink-0">
+                    <div>
+                        <div class="flex text-amber-400 space-x-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6 italic">
+                            «Очень боялась, что у меня не получится правильно произносить гортанные звуки. Марьям объясняет настолько понятно и терпеливо, что прогресс пошел уже со второго занятия!»
+                        </p>
+                    </div>
+                    <div>
+                        <div class="font-bold text-[#0b3d2e] text-sm">Айгуль</div>
+                        <div class="text-stone-400 text-xs">Ученица курса «Таджвид»</div>
+                    </div>
+                </div>
+
+                <!-- Отзыв 2 (дубль) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/60 text-left flex flex-col justify-between w-[300px] md:w-[380px] shrink-0">
+                    <div>
+                        <div class="flex text-amber-400 space-x-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6 italic">
+                            «Отдала дочку на обучение чтению. Дочка с таким нетерпением ждет каждого занятия! Марьям умеет найти подход к детям, занятия проходят очень тепло и без какого-либо давления.»
+                        </p>
+                    </div>
+                    <div>
+                        <div class="font-bold text-[#0b3d2e] text-sm">Мадина</div>
+                        <div class="text-stone-400 text-xs">Мама 8-летней Амины</div>
+                    </div>
+                </div>
+
+                <!-- Отзыв 3 (дубль) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/60 text-left flex flex-col justify-between w-[300px] md:w-[380px] shrink-0">
+                    <div>
+                        <div class="flex text-amber-400 space-x-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6 italic">
+                            «Прохожу обучение онлайн, так как живу в другом городе. Сначала сомневалась из-за цены, но индивидуальная обратная связь Марьям стоит каждого тенге. Спасибо за её труд!»
+                        </p>
+                    </div>
+                    <div>
+                        <div class="font-bold text-[#0b3d2e] text-sm">Динара</div>
+                        <div class="text-stone-400 text-xs">Ученица Онлайн-курса</div>
+                    </div>
+                </div>
+
+                <!-- Отзыв 4 (дубль) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/60 text-left flex flex-col justify-between w-[300px] md:w-[380px] shrink-0">
+                    <div>
+                        <div class="flex text-amber-400 space-x-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6 italic">
+                            «Сын (9 лет) раньше не хотел учить буквы, быстро уставал. На уроках нашей муаллимы ему действительно интересно. За месяц научился складывать слоги!»
+                        </p>
+                    </div>
+                    <div>
+                        <div class="font-bold text-[#0b3d2e] text-sm">Жанар</div>
+                        <div class="text-stone-400 text-xs">Мама Алихана</div>
+                    </div>
+                </div>
+
+                <!-- Отзыв 5 (дубль) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/60 text-left flex flex-col justify-between w-[300px] md:w-[380px] shrink-0">
+                    <div>
+                        <div class="flex text-amber-400 space-x-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-6 italic">
+                            «Прекрасный преподаватель. Каждое правило объясняется простым языком, без заучивания сложных терминов. Для тех, кто хочет научиться читать Коран осознанно — идеальный выбор.»
+                        </p>
+                    </div>
+                    <div>
+                        <div class="font-bold text-[#0b3d2e] text-sm">Алия</div>
+                        <div class="text-stone-400 text-xs">Ученица курса «Арабский с нуля»</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. БЛОК: КОНТАКТЫ (Увеличили отступы до py-36 md:py-48) -->
+    <!-- ========================================== -->
+    <section id="contacts" class="py-36 md:py-48 bg-white text-stone-800">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <span class="text-[#0b3d2e] font-semibold text-sm uppercase tracking-wider">Связаться</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-[#0b3d2e] mt-2 mb-6">Записаться на занятие</h2>
+            <!-- Увеличили отступ снизу mb-20 -->
+            <p class="text-stone-500 max-w-lg mx-auto mb-20">
+                Напишите нам в WhatsApp или По номеру телефона. Мы ответим на любые вопросы и подберем удобное время для первого пробного урока в Актау.
+            </p>
+
+            <!-- Контактная информация -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 text-left">
+                <!-- Контакт 1: Адрес -->
+                <div class="flex items-start space-x-4 p-6 bg-stone-50 rounded-xl border border-stone-200/60">
+                    <div class="text-[#e5c583] text-2xl mt-1">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#0b3d2e]">Где проходят уроки</h4>
+                        <p class="text-stone-500 text-sm mt-1">г. Актау, (укажи микрорайон и здание)</p>
+                    </div>
+                </div>
+
+                <!-- Контакт 2: Режим -->
+                <div class="flex items-start space-x-4 p-6 bg-stone-50 rounded-xl border border-stone-200/60">
+                    <div class="text-[#e5c583] text-2xl mt-1">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-[#0b3d2e]">Время занятий</h4>
+                        <p class="text-stone-500 text-sm mt-1">Индивидуальный график по согласованию</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кнопки связи -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <!-- Кнопка WhatsApp -->
+                <a href="https://wa.me/87477655929" target="_blank" 
+                   class="w-full sm:w-auto bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold px-8 py-4 rounded-xl flex items-center justify-center space-x-3 shadow-md transition duration-200">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span>Написать в WhatsApp</span>
+                </a>
+                
+                <!-- Кнопка прямого звонка -->
+                <a href="tel:87477655929" 
+                   class="w-full sm:w-auto bg-[#e5c583] hover:bg-[#d8b36e] text-[#0b3d2e] font-bold px-8 py-4 rounded-xl flex items-center justify-center space-x-3 shadow-md transition duration-200">
+                    <i class="fa-solid fa-phone text-xl"></i>
+                    <span>Позвонить по телефону</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ (FOOTER) -->
+    <footer class="bg-[#0b3d2e] text-[#f4efe6]/50 text-center py-8 border-t border-[#e5c583]/10 text-xs">
+        <p>© 2026 Tajweed & Arabic. Все права защищены.</p>
+        <p class="mt-2 text-[#e5c583]/30">Разработано с заботой о маме ❤️</p>
+    </footer>
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuBackdrop = document.getElementById('menu-backdrop');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('translate-x-full');
+            menuBackdrop.classList.toggle('opacity-0');
+            menuBackdrop.classList.toggle('pointer-events-none');
+        }
+
+        // Открытие по бургеру, закрытие по крестику или бэкдропу
+        menuBtn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        menuBackdrop.addEventListener('click', toggleMenu);
+
+        // Закрытие при переходе по ссылкам
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+    </script>
+</body>
+</html>
